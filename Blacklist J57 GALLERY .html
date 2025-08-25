@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajili ya Picha Zako</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 51%, #2989d8 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+        
+        .btn-outline:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-info {
+            padding: 20px;
+        }
+        
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2d3436;
+        }
+        
+        .gallery-desc {
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .upload-section {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .upload-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2d3436;
+        }
+        
+        .upload-area {
+            border: 2px dashed #74b9ff;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background-color: #f1f9ff;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #74b9ff;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d3436;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #636e72;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #74b9ff;
+        }
+        
+        footer {
+            background-color: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            background: #4CAF50;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .upload-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sajili ya Picha Zako</h1>
+            <p class="subtitle">Hifadhi, shiriki na onyesha picha zako kwa urahisi</p>
+            <a href="#upload" class="btn">Anza Kupakia Picha</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="upload-section" id="upload">
+            <h2 class="upload-title">Pakia Picha Yako</h2>
+            
+            <div class="form-group">
+                <label for="imageTitle">Jina la Picha</label>
+                <input type="text" id="imageTitle" class="form-control" placeholder="Weka jina la picha...">
+            </div>
+            
+            <div class="form-group">
+                <label for="imageDesc">Maelezo ya Picha</label>
+                <textarea id="imageDesc" class="form-control" rows="3" placeholder="Weka maelezo mafupi ya picha..."></textarea>
+            </div>
+            
+            <div class="upload-area" id="dropArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <p>Buruta na udondeze picha hapa au<br><strong>bofya hapa kuchagua picha</strong></p>
+                <input type="file" id="fileInput" style="display: none;" accept="image/*">
+            </div>
+            
+            <div id="previewContainer" style="display: none; margin-bottom: 20px; text-align: center;">
+                <img id="imagePreview" style="max-width: 100%; max-height: 300px; border-radius: 8px;">
+            </div>
+            
+            <button class="btn" id="uploadBtn">Hifadhi Picha</button>
+        </section>
+        
+        <h2 style="text-align: center; margin-bottom: 1.5rem;">Picha Zilizosajiliwa</h2>
+        
+        <div class="gallery" id="gallery">
+            <!-- Picha zitaongezwa hapa kwa kutumia JavaScript -->
+        </div>
+        
+        <div id="emptyState" class="empty-state">
+            <i class="fas fa-images"></i>
+            <h3>Hakuna picha zilizopakiwa bado</h3>
+            <p>Anza kupakia picha yako ya kwanza kwa kubofya kitufe hapo juu</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Sajili ya Picha Zako. Haki zote zimehifadhiwa.</p>
+    </footer>
+
+    <div class="notification" id="notification">Picha imehifadhiwa kikamilifu!</div>
+
+    <script>
+        // Vigezo vya kutumia
+        let uploadedImages = JSON.parse(localStorage.getItem('uploadedImages')) || [];
+        const gallery = document.getElementById('gallery');
+        const emptyState = document.getElementById('emptyState');
+        const fileInput = document.getElementById('fileInput');
+        const dropArea = document.getElementById('dropArea');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewContainer = document.getElementById('previewContainer');
+        const imageTitle = document.getElementById('imageTitle');
+        const imageDesc = document.getElementById('imageDesc');
+        const notification = document.getElementById('notification');
+        
+        // Mabadiliko yanapoanza
+        document.addEventListener('DOMContentLoaded', function() {
+            // Onyesha picha zilizopo
+            displayImages();
+            
+            // Kubonyeza eneo la kupakia
+            dropArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            // Wakati faili imechaguliwa
+            fileInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                    }
+                    
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            // Upload button action
+            uploadBtn.addEventListener('click', function() {
+                if (fileInput.files.length === 0) {
+                    showNotification('Tafadhali chagua picha kwanza.', 'error');
+                    return;
+                }
+                
+                if (!imageTitle.value.trim()) {
+                    showNotification('Tafadhali weka jina la picha.', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imageData = {
+                        id: Date.now(),
+                        title: imageTitle.value,
+                        description: imageDesc.value,
+                        data: e.target.result,
+                        date: new Date().toLocaleDateString('sw-TZ')
+                    };
+                    
+                    // Weka picha kwenye orodha
+                    uploadedImages.push(imageData);
+                    
+                    // Hifadhi kwenye localStorage
+                    localStorage.setItem('uploadedImages', JSON.stringify(uploadedImages));
+                    
+                    // Futa maingizo ya fomu
+                    imageTitle.value = '';
+                    imageDesc.value = '';
+                    fileInput.value = '';
+                    previewContainer.style.display = 'none';
+                    
+                    // Onyesha picha mpya
+                    displayImages();
+                    
+                    // Onyesha arifa
+                    showNotification('Picha imehifadhiwa kikamilifu!');
+                };
+                
+                reader.readAsDataURL(fileInput.files[0]);
+            });
+            
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropArea.style.backgroundColor = '#e3f2fd';
+            }
+            
+            function unhighlight() {
+                dropArea.style.backgroundColor = '';
+            }
+            
+            dropArea.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length) {
+                    fileInput.files = files;
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                    }
+                    
+                    reader.readAsDataURL(files[0]);
+                }
+            }
+        });
+        
+        // Function kuonyesha picha zote
+        function displayImages() {
+            if (uploadedImages.length === 0) {
+                emptyState.style.display = 'block';
+                gallery.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            gallery.style.display = 'grid';
+            
+            // Futa yaliyomo kwenye gallery
+            gallery.innerHTML = '';
+            
+            // Onyesha kila picha
+            uploadedImages.forEach(image => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${image.data}" alt="${image.title}" class="gallery-img">
+                    <button class="delete-btn" data-id="${image.id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="gallery-info">
+                        <h3 class="gallery-title">${image.title}</h3>
+                        <p class="gallery-desc">${image.description}</p>
+                        <p><small>Imehifadhiwa: ${image.date}</small></p>
+                    </div>
+                `;
+                
+                gallery.appendChild(galleryItem);
+            });
+            
+            // Ongeza matumizi ya kufuta picha
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteImage(id);
+                });
+            });
+        }
+        
+        // Function kufuta picha
+        function deleteImage(id) {
+            if (confirm('Una uhakika unataka kufuta picha hii?')) {
+                uploadedImages = uploadedImages.filter(image => image.id !== id);
+                localStorage.setItem('uploadedImages', JSON.stringify(uploadedImages));
+                displayImages();
+                showNotification('Picha imefutwa.');
+            }
+        }
+        
+        // Function kuonyesha arifa
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.style.background = type === 'success' ? '#4CAF50' : '#F44336';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
